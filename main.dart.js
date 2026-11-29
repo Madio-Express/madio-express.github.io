@@ -142624,7 +142624,7 @@ B.b.B(a3,h)}B.b.B(g,A.a([B.ax,new A.lu(q,A.M(a3,B.r,a2,B.e,B.h),"Lo pagas direct
 a3=i?"Total sin lo que quitaste":"Total"
 h=A.a([new A.nq("Subtotal",A.im(p.a),q,!1,a2),new A.nq("IVA",A.im(p.b),q,!1,a2)],e)
 c=p.c
-if(c>0)h.push(new A.nq("Descuento","-"+A.im(c),q,!1,a2))
+if(c>0)h.push(new A.nq("Descuento (sobre el total con IVA)","-"+A.im(c),q,!1,a2))
 h.push(A.byz(B.a3,20,a2))
 h.push(new A.nq("Total",A.im(p.d),q,!0,a2))
 if(m!=null&&m>0)h.push(new A.nq("Anticipo sugerido",A.im(m),q,!1,a2))
