@@ -306,6 +306,9 @@
       --pv-brand: #5B9FED;
       --pv-brand-ink: #2C3E50;
       --pv-line: #E8E6E3;
+      --pv-nav-bg: #5B9FED;
+      --pv-nav-ink: #FFFFFF;
+      --pv-nav-line: rgba(255,255,255,0.28);
       --pv-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
       --pv-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
@@ -313,39 +316,39 @@
     #app-splash .pv { position: absolute; inset: 0; background: #FFFFFF; }
 
     #app-splash .pv-nav {
-      height: 75px;
+      /* 76: Flutter bar height; it used to be 75 + a 1 px border. */
+      height: 76px;
       padding: 0 20px;
       display: flex;
       align-items: center;
-      border-bottom: 1px solid var(--pv-line);
+      /* Hallazgo 259: the store dark color, like StoreNavBarV2. */
+      background: var(--pv-nav-bg);
     }
     #app-splash .pv-logo {
       flex: none;
       width: 42px;
       height: 42px;
       border-radius: 9.24px;
-      border: 1px solid var(--pv-line);
-      background: #FFFFFF;
+      /* Hallazgo 260: no tile behind the logo. */
       overflow: hidden;
       box-sizing: border-box;
       display: flex;
       align-items: center;
       justify-content: center;
-      font: 700 17.6px/1 var(--pv-serif);
+      font: 700 21px/1 var(--pv-serif);
     }
     #app-splash .pv-logo img {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      padding: 3.78px;
       box-sizing: border-box;
     }
     #app-splash .pv-name {
       flex: 1 1 auto;
       min-width: 0;
       margin: 0 12px;
-      font: 700 19px/1.33 var(--pv-serif);
-      color: var(--pv-ink);
+      font: 700 20px/1.33 var(--pv-serif);
+      color: var(--pv-nav-ink);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -353,10 +356,10 @@
     #app-splash .pv-links { display: none; margin-right: 10px; }
     #app-splash .pv-links span {
       padding: 10px 16px;
-      font: 600 11.5px/1.3 var(--pv-sans);
+      font: 700 12.5px/1.3 var(--pv-sans);
       letter-spacing: 1.8px;
       text-transform: uppercase;
-      color: var(--pv-ink);
+      color: var(--pv-nav-ink);
     }
     #app-splash .pv-cart {
       flex: none;
@@ -364,7 +367,7 @@
       height: 42px;
       margin: 0 10px 0 2px;
       border-radius: 50%;
-      border: 1px solid var(--pv-line);
+      border: 1px solid var(--pv-nav-line);
       box-sizing: border-box;
       display: flex;
       align-items: center;
@@ -378,7 +381,7 @@
       align-items: center;
       justify-content: center;
     }
-    #app-splash .pv-nav svg { fill: var(--pv-ink); }
+    #app-splash .pv-nav svg { fill: var(--pv-nav-ink); }
 
     #app-splash .pv-hero {
       position: relative;
@@ -394,7 +397,6 @@
       height: 100%;
       object-fit: cover;
     }
-    #app-splash .pv-scrim { position: absolute; inset: 0; }
     #app-splash .pv-hero-in {
       position: relative;
       /* Shrinks to its content and sits centered, like the Flutter Column. */
@@ -409,10 +411,12 @@
     }
     #app-splash .pv-eyebrow {
       max-width: 100%;
-      font: 700 12px/1.3 var(--pv-sans);
+      font: 700 13px/1.3 var(--pv-sans);
       letter-spacing: 3.2px;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.82);
+      color: rgba(255, 255, 255, 0.9);
+      /* Hallazgo 261: readable over the photo without a scrim. */
+      text-shadow: 0 0 10px rgba(0,0,0,0.3), 0 1px 2px rgba(0,0,0,0.25);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -420,8 +424,9 @@
     #app-splash .pv-headline {
       margin-top: 18px;
       max-width: 760px;
-      font: 600 33px/1.12 var(--pv-serif);
+      font: 700 34px/1.12 var(--pv-serif);
       color: #FFFFFF;
+      text-shadow: 0 0 10px rgba(0,0,0,0.3), 0 1px 2px rgba(0,0,0,0.25);
       display: -webkit-box;
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
@@ -441,8 +446,8 @@
       /* LuxButton: 17px vertical padding around an 18px line. */
       height: 52px;
       padding: 0 28px;
-      font: 700 12.5px/1.3 var(--pv-sans);
-      letter-spacing: 2px;
+      font: 700 13px/1.3 var(--pv-sans);
+      letter-spacing: 1.8px;
       text-transform: uppercase;
       white-space: nowrap;
       box-sizing: border-box;
@@ -470,16 +475,48 @@
       border-top: 1px solid var(--pv-line);
       box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
     }
-    #app-splash .pv-bottom .pv-btn { flex: 1 1 0; min-width: 0; }
+    #app-splash .pv-bottom .pv-btn { flex: 1 1 0; min-width: 0; padding: 0 14px; }
+    #app-splash .pv-social { margin-top: 22px; display: flex; gap: 12px; }
+    #app-splash .pv-soc {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.2px solid rgba(255,255,255,0.75);
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #app-splash .pv-soc svg { fill: #FFFFFF; }
+    #app-splash .pv-copy {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 100%;
+      min-width: 0;
+    }
+    #app-splash .pv-copy > * { position: relative; }
+    /* Hallazgo 261: a barely visible dark blur behind the copy, only over a
+       photo (HomeV2Hero._copyBacking: black 20 %, blur 90, spread 10). */
+    #app-splash .pv-copy--photo::before {
+      content: '';
+      position: absolute;
+      inset: -10px;
+      background: rgba(0, 0, 0, 0.2);
+      filter: blur(45px);
+      pointer-events: none;
+    }
 
     @media (min-width: 900px) {
-      #app-splash .pv-name { font-size: 21px; }
+      #app-splash .pv-name { font-size: 22px; }
       #app-splash .pv-links { display: flex; }
       /* Desktop: spans the 1160 px content column so the copy starts where the
          section titles start (regression finding 137); mirrors HomeV2Hero. */
       #app-splash .pv-hero-in { padding: 110px 24px; align-items: flex-start; text-align: left; flex: 1 1 auto; }
-      #app-splash .pv-headline { font-size: 52px; }
+      #app-splash .pv-headline { font-size: 54px; }
       #app-splash .pv-cta { justify-content: flex-start; }
+      #app-splash .pv-copy { align-items: flex-start; }
       #app-splash .pv-bottom { display: none; }
     }
   </style>
@@ -638,7 +675,7 @@
     // cache can never serve a stale bundle) and the update checker at the
     // bottom compares this baked id against the deployed one. In local dev the
     // placeholder stays as-is and both mechanisms turn themselves off.
-    var appBuildId = '2df4437-20261130090909';
+    var appBuildId = 'dcff90a-20261130132432';
     var appBuildIdIsReal = appBuildId.indexOf('__') !== 0;
   </script>
 
@@ -870,11 +907,13 @@
       if (!pf || !pf.isHomeRoute || !splash || !pf.store || !pf.products) return;
 
       // Same families and weights the Flutter home uses, so text wraps alike.
-      // display=block: text waits for the font instead of painting in a
-      // fallback and reflowing (one less visible change while loading).
+      // display=fallback (hallazgo 262): with display=block a slow font left
+      // the hero buttons EMPTY for up to 3 s. Now the text shows from the
+      // first moment (after a 100 ms block) in the system font and only swaps
+      // if the web font arrives within ~3 s, so there is no late reflow.
       var fonts = document.createElement('link');
       fonts.rel = 'stylesheet';
-      fonts.href = 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700&family=Playfair+Display:wght@600;700&display=block';
+      fonts.href = 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700&family=Playfair+Display:wght@600;700&display=fallback';
       document.head.appendChild(fonts);
 
       // --- StoreTheme mirror --------------------------------------------
@@ -946,6 +985,8 @@
       }
       function onColor(c) { return contrast(WHITE, c) >= contrast(BLACK, c) ? WHITE : BLACK; }
       function css(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (a == null ? 1 : a) + ')'; }
+      // Color.lerp(a, b, t)
+      function mix(a, b, t) { return [0, 1, 2].map(function (i) { return Math.round(a[i] + (b[i] - a[i]) * t); }); }
 
       function httpsUrl(u) {
         u = (u == null ? '' : String(u)).trim();
@@ -975,6 +1016,29 @@
       var ICON_MENU = ['M1 3h18v2.4H1z', 'M1 8.8h18v2.4H1z', 'M1 14.6h18V17H1z'];
       var ICON_BAG = ['M2.5 6.5h15V18a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18z', 'M6 8V5a4 4 0 0 1 8 0v3h-1.8V5a2.2 2.2 0 0 0-4.4 0v3z'];
       var ICON_CHAT = ['M10 1.5a8.5 8.5 0 0 0-7.4 12.7L1.5 18.5l4.4-1.1A8.5 8.5 0 1 0 10 1.5zM10 3.4a6.6 6.6 0 1 1-3.4 12.3l-.4-.2-2 .5.5-2-.2-.4A6.6 6.6 0 0 1 10 3.4z'];
+      var ICON_INSTAGRAM = [
+        'M6 1h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5V6a5 5 0 0 1 5-5zM6 2.8A3.2 3.2 0 0 0 2.8 6v8A3.2 3.2 0 0 0 6 17.2h8a3.2 3.2 0 0 0 3.2-3.2V6A3.2 3.2 0 0 0 14 2.8z',
+        'M10 5.5a4.5 4.5 0 1 1 0 9a4.5 4.5 0 0 1 0-9zM10 7.3a2.7 2.7 0 1 0 0 5.4a2.7 2.7 0 0 0 0-5.4z',
+        'M14.9 3.9a1.1 1.1 0 1 1 0 2.2a1.1 1.1 0 0 1 0-2.2z'
+      ];
+      var ICON_FACEBOOK = ['M11.2 19v-7.6h2.6l.4-3h-3V6.5c0-.9.3-1.5 1.5-1.5h1.6V2.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H5.5v3h2.6V19z'];
+
+      // StoreSocialLinks (Dart): a handle, or a URL with a profile on that
+      // network. Anything else draws no icon.
+      function socialOk(raw, host) {
+        var v = String(raw == null ? '' : raw).trim();
+        if (!v) return false;
+        var low = v.toLowerCase();
+        if (low.indexOf('http://') === 0 || low.indexOf('https://') === 0 || low.indexOf(host) !== -1) {
+          var rest = low.replace(/^https?:\/\//, '');
+          var slash = rest.indexOf('/');
+          if (slash <= 0) return false;
+          var h = rest.slice(0, slash);
+          var path = rest.slice(slash).split(/[?#]/)[0].replace(/^\/+|\/+$/g, '');
+          return !!path && (h === host || h.slice(-(host.length + 1)) === '.' + host);
+        }
+        return /^@*[A-Za-z0-9._-]+$/.test(v);
+      }
 
       function build(store, sellsOnline) {
         var brand = parse(store.primaryColor, '#5B9FED');
@@ -991,6 +1055,9 @@
         splash.style.setProperty('--pv-ink', css(ink));
         splash.style.setProperty('--pv-brand', css(brand));
         splash.style.setProperty('--pv-brand-ink', css(inkOnWhite(brand)));
+        splash.style.setProperty('--pv-nav-bg', css(brand));
+        splash.style.setProperty('--pv-nav-ink', css(onBrand));
+        splash.style.setProperty('--pv-nav-line', css(onBrand, 0.28));
 
         var root = el('div', 'pv');
 
@@ -1005,7 +1072,8 @@
           logo.appendChild(logoImg);
         } else if (name) {
           logo.textContent = name.charAt(0).toUpperCase();
-          logo.style.background = css(brand);
+          // StoreLogo bare fallback: the initial in the bar ink, no tile.
+          logo.style.background = 'transparent';
           logo.style.color = css(onBrand);
         }
         nav.appendChild(logo);
@@ -1019,14 +1087,16 @@
           nav.appendChild(cart);
         }
         var menu = el('div', 'pv-menu');
-        menu.appendChild(icon(19, ICON_MENU));
+        menu.appendChild(icon(20, ICON_MENU));
         nav.appendChild(menu);
         root.appendChild(nav);
 
         // Hero.
         var hero = el('div', 'pv-hero');
         hero.style.minHeight = Math.round(window.innerHeight * (wide ? 0.62 : 0.55)) + 'px';
-        hero.style.background = 'linear-gradient(135deg,' + css(brand) + ',' + css(darkenForWhiteText(secondary)) + ')';
+        // Hallazgo 261: the gradient is the ground, UNDER the photo, and
+        // nothing covers the photo (HomeV2Hero).
+        hero.style.background = 'linear-gradient(135deg,' + css(mix(overlay, BLACK, 0.3)) + ',' + css(darkenForWhiteText(secondary)) + ')';
         var bannerUrl = httpsUrl(store.imageBanner);
         if (bannerUrl) {
           var banner = el('img', 'pv-hero-img');
@@ -1035,14 +1105,16 @@
           banner.src = bannerUrl;
           hero.appendChild(banner);
         }
-        var scrim = el('div', 'pv-scrim');
-        scrim.style.background = 'linear-gradient(180deg,rgba(0,0,0,0.32),' + css(overlay, 0.88) + ')';
-        hero.appendChild(scrim);
         var inner = el('div', 'pv-hero-in');
         // StoreProfile.heroEyebrow, as far as the products alone can tell (a
         // store that also publishes services reads 'Productos y servicios').
-        inner.appendChild(el('div', 'pv-eyebrow', slogan ? name : (sellsOnline ? 'Tienda en línea' : 'Catálogo')));
-        inner.appendChild(el('div', 'pv-headline', slogan || name));
+        // .pv-copy holds the copy; over a photo it carries the faint dark blur
+        // behind it (HomeV2Hero._copyBacking).
+        var copy = el('div', 'pv-copy');
+        if (bannerUrl) copy.classList.add('pv-copy--photo');
+        inner.appendChild(copy);
+        copy.appendChild(el('div', 'pv-eyebrow', slogan ? name : (sellsOnline ? 'Tienda en línea' : 'Catálogo')));
+        copy.appendChild(el('div', 'pv-headline', slogan || name));
         var cta = el('div', 'pv-cta');
         var explore = el('div', 'pv-btn', 'Explorar el catálogo');
         explore.style.background = '#FFFFFF';
@@ -1051,12 +1123,27 @@
         if (whatsapp) {
           var write = el('div', 'pv-btn');
           write.style.color = '#FFFFFF';
-          write.style.border = '1.2px solid rgba(255,255,255,0.65)';
-          write.appendChild(icon(15, ICON_CHAT));
+          write.style.border = '1.2px solid rgba(255,255,255,0.75)';
+          if (bannerUrl) write.style.background = 'rgba(0,0,0,0.28)';
+          write.appendChild(icon(16, ICON_CHAT));
           write.appendChild(document.createTextNode('Escríbenos'));
           cta.appendChild(write);
         }
-        inner.appendChild(cta);
+        copy.appendChild(cta);
+        // Hallazgo 263: one icon per network the store set up (StoreSocialLinks).
+        var socials = [];
+        if (socialOk(store.instagram, 'instagram.com')) socials.push(ICON_INSTAGRAM);
+        if (socialOk(store.facebook, 'facebook.com')) socials.push(ICON_FACEBOOK);
+        if (socials.length) {
+          var row = el('div', 'pv-social');
+          socials.forEach(function (shapes) {
+            var soc = el('div', 'pv-soc');
+            if (bannerUrl) soc.style.background = 'rgba(0,0,0,0.28)';
+            soc.appendChild(icon(18, shapes));
+            row.appendChild(soc);
+          });
+          copy.appendChild(row);
+        }
         hero.appendChild(inner);
         root.appendChild(hero);
 
@@ -1099,7 +1186,8 @@
           id: store.id, name: store.name, slogan: store.slogan, logoUrl: store.logoUrl,
           imageBanner: store.imageBanner, primaryColor: store.primaryColor,
           secondaryColor: store.secondaryColor, tertiaryColor: store.tertiaryColor,
-          whatsapp: store.whatsapp, phone: store.phone, sellsOnline: !!sellsOnline
+          whatsapp: store.whatsapp, phone: store.phone, instagram: store.instagram,
+          facebook: store.facebook, sellsOnline: !!sellsOnline
         });
       }
       // What the preview actually paints from a snapshot. Two sources of the
@@ -1111,7 +1199,11 @@
         return [
           text(data.name), text(data.slogan), text(data.logoUrl), text(data.imageBanner),
           color(data.primaryColor), color(data.secondaryColor), color(data.tertiaryColor),
-          text(data.whatsapp != null ? data.whatsapp : data.phone) ? 'w' : '', data.sellsOnline ? 's' : ''
+          text(data.whatsapp != null ? data.whatsapp : data.phone) ? 'w' : '',
+          // The networks stay out on purpose: the edge-proxy seed does not carry
+          // them yet, and a different key would rebuild the preview (and reload its
+          // images) on every visit to a custom domain.
+          data.sellsOnline ? 's' : ''
         ].join('|');
       }
       function show(snap) {
