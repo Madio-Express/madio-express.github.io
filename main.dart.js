@@ -151311,12 +151311,12 @@ break
 case 7:case 1:return A.n(q,r)
 case 2:return A.m(o,r)}})
 return A.o($async$BD,r)},
-ap8(a){var s,r,q,p,o,n,m,l,k,j,i,h=this,g=A.B(t.S,t.gy)
-for(s=h.f,r=s.length,q=0;q<s.length;s.length===r||(0,A.a0)(s),++q){p=s[q]
-g.p(0,p.a.a,p)}for(s=a.a,r=s.length,o=0,q=0;q<s.length;s.length===r||(0,A.a0)(s),++q){n=s[q]
+ap8(a){var s,r,q,p,o,n,m,l,k,j,i,h,g,f=this,e=A.B(t.S,t.gy)
+for(s=f.f,r=s.length,q=0;q<s.length;s.length===r||(0,A.a0)(s),++q){p=s[q]
+e.p(0,p.a.a,p)}for(s=a.a,r=s.length,o=0,q=0;q<s.length;s.length===r||(0,A.a0)(s),++q){n=s[q]
 m=J.a6(n)
 l=A.dQ(m.h(n,"lineId"))
-k=g.h(0,l==null?null:B.d.aq(l))
+k=e.h(0,l==null?null:B.d.aq(l))
 if(k==null)continue
 l=new A.brG()
 j=k.b
@@ -151336,16 +151336,20 @@ m=m.h(n,"notes")
 m=m==null?null:J.ag(m)
 if(m==null)m=""
 l.eJ(0,l.a.nv(B.aD,B.bc,m))
-k.r=!1;++o}g=a.b
-if(g!=null)h.e.sd5(0,g)
-h.x=null
-h.ax=a.c
-if(o===0)g="El archivo no ten\xeda precios para estos productos."
-else{g=o===1?"1 producto":""+o+" productos"
-s=h.r
-s=(s==null?null:s.c)===!0?"Actualizar cotizaci\xf3n":"Enviar cotizaci\xf3n"
-s="Cargamos "+g+' del archivo. Revisa los valores y oprime "'+s+'".'
-g=s}h.at=g},
+k.r=!1;++o}if(o>0)for(e=f.f,s=e.length,h=0,q=0;q<s;++q){k=e[q]
+if(B.c.K(k.b.a.a).length===0&&!k.r){k.r=!0;++h}}else h=0
+e=a.b
+if(e!=null)f.e.sd5(0,e)
+f.x=null
+f.ax=a.c
+e=f.r
+g=(e==null?null:e.c)===!0?"Actualizar cotizaci\xf3n":"Enviar cotizaci\xf3n"
+if(o===0)e="El archivo no ten\xeda precios para estos productos."
+else{e=o===1?"1 producto":""+o+" productos"
+if(h===0)s=""
+else s=h===1?'1 producto sin precio qued\xf3 como "No lo tengo". ':""+h+' productos sin precio quedaron como "No lo tengo". '
+s="Cargamos "+e+" del archivo. "+s+'Revisa los valores y oprime "'+g+'".'
+e=s}f.at=e},
 Ii(){var s=0,r=A.p(t.H),q,p=2,o,n=this,m,l,k,j,i,h,g,f
 var $async$Ii=A.l(function(a,b){if(a===1){o=b
 s=p}while(true)switch(s){case 0:g=n.ash()
