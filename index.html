@@ -675,7 +675,7 @@
     // cache can never serve a stale bundle) and the update checker at the
     // bottom compares this baked id against the deployed one. In local dev the
     // placeholder stays as-is and both mechanisms turn themselves off.
-    var appBuildId = '5e14a28-20261221224753';
+    var appBuildId = '1a052fe-20261223112036';
     var appBuildIdIsReal = appBuildId.indexOf('__') !== 0;
   </script>
 
@@ -905,6 +905,13 @@
       var pf = window.__storePrefetch;
       var splash = document.getElementById('app-splash');
       if (!pf || !pf.isHomeRoute || !splash || !pf.store || !pf.products) return;
+
+      // Stores with a hand-built template (hasStoreTemplate in
+      // .../store/templates/store_template.dart): this preview copies the v2
+      // home, which they do not use, so they keep the brand loader.
+      var TEMPLATE_STORES = ['118'];
+      function hasTemplate(id) { return id != null && TEMPLATE_STORES.indexOf(String(id)) !== -1; }
+      if (hasTemplate(/^store:(.*)$/.test(pf.cacheKey) ? RegExp.$1 : (window.__storeSeed || {}).id)) return;
 
       // Same families and weights the Flutter home uses, so text wraps alike.
       // display=fallback (hallazgo 262): with display=block a slow font left
@@ -1262,7 +1269,7 @@
           if (p.buyable !== false) sellsOnline = true;
         });
         var gone = !splash.parentNode || splash.classList.contains('app-splash--hidden');
-        if (store.enable !== true || count < 2) {
+        if (store.enable !== true || count < 2 || hasTemplate(store.id)) {
           forget();
           if (!gone && current) hide();
           return;
